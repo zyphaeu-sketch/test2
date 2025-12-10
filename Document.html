@@ -9,277 +9,6 @@
     <meta name="keywords" content="emergency plumber London, plumbing services, boiler installation, drain clearing, leak detection, 24/7 plumbing">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        // ====================================================================
-        //  ELITE CLIENT CUSTOMIZATION VARIABLES: CHANGE THESE 3 LINES ONLY 
-        // ====================================================================
-        const CLIENT_PHONE_RAW = "02081234567"; // Raw number for tel: link (no spaces/dashes)
-        const CLIENT_PHONE_FORMATTED = "020-8123-4567"; // Display number
-        const CLIENT_LEAD_EMAIL = "help@rapidresponseplumbing.co.uk"; // The email where leads will be sent
-        // ====================================================================
-        
-        // 1. Initialize Tailwind Config (Wrapped for Safety)
-        try {
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        colors: {
-                            'navy': '#0a0a1a',
-                            'cyan': '#00f5ff',
-                            'dark-cyan': '#00c2cc',
-                            'emergency-red': '#ff3b30',
-                            'glass': 'rgba(255, 255, 255, 0.05)',
-                            'glass-dark': 'rgba(0, 0, 0, 0.3)'
-                        },
-                        animation: {
-                            'pulse-glow': 'pulse-glow 2s infinite',
-                            'float': 'float 6s ease-in-out infinite',
-                            'float-slow': 'float 8s ease-in-out infinite',
-                            'float-fast': 'float 4s ease-in-out infinite',
-                            'glow': 'glow 2s ease-in-out infinite alternate',
-                            'slide-up': 'slide-up 0.5s ease-out',
-                            'slide-down': 'slide-down 0.5s ease-out'
-                        },
-                        keyframes: {
-                            'pulse-glow': {
-                                '0%, 100%': { 
-                                    'box-shadow': '0 0 5px #00f5ff, 0 0 10px #00f5ff, 0 0 15px #00f5ff, 0 0 20px #00f5ff' 
-                                },
-                                '50%': { 
-                                    'box-shadow': '0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 30px #00f5ff, 0 0 40px #00f5ff' 
-                                }
-                            },
-                            'float': {
-                                '0%, 100%': { transform: 'translateY(0)' },
-                                '50%': { transform: 'translateY(-20px)' }
-                            },
-                            'glow': {
-                                '0%': { 
-                                    'box-shadow': '0 0 5px #00f5ff, 0 0 10px #00f5ff' 
-                                },
-                            '100%': { 
-                                    'box-shadow': '0 0 15px #00f5ff, 0 0 30px #00f5ff' 
-                                }
-                            },
-                            'slide-up': {
-                                '0%': { transform: 'translateY(20px)', opacity: '0' },
-                                '100%': { transform: 'translateY(0)', opacity: '1' }
-                            },
-                            'slide-down': {
-                                '0%': { transform: 'translateY(-20px)', opacity: '0' },
-                                '100%': { transform: 'translateY(0)', opacity: '1' }
-                            }
-                        },
-                        backdropBlur: {
-                            'xs': '2px',
-                        }
-                    }
-                }
-            }
-        } catch(e) {
-            console.warn("Tailwind config failed to load, style may be missing, but button functions will proceed.");
-        }
-        
-        // Function definitions (keeping them outside DOMContentLoaded for maximum reliability)
-        function createParticles() {
-            const container = document.getElementById('particles-container');
-            if (!container) return; 
-            const particleCount = 30;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('particle');
-                const size = Math.random() * 150 + 50;
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${Math.random() * 100}%`;
-                particle.style.top = `${Math.random() * 100}%`;
-                const duration = Math.random() * 10 + 10;
-                const delay = Math.random() * 5;
-                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
-                particle.style.opacity = Math.random() * 0.1 + 0.05;
-                container.appendChild(particle);
-            }
-        }
-        
-        function initPricingCalculator() {
-            const issueSelect = document.getElementById('issue-select');
-            const basePriceElement = document.getElementById('base-price');
-            const propertySurchargeElement = document.getElementById('property-surcharge');
-            const emergencyFeeElement = document.getElementById('emergency-fee');
-            const totalPriceElement = document.getElementById('total-price');
-            const quoteScheduleButton = document.getElementById('quote-schedule-btn'); 
-            
-            const propertyTypeButtons = document.querySelectorAll('.property-type');
-            const urgencyButtons = document.querySelectorAll('.urgency-level');
-            
-            // Elite check for all critical elements
-            if (!issueSelect || !basePriceElement || !totalPriceElement || !quoteScheduleButton || !propertySurchargeElement || !emergencyFeeElement) {
-                console.error("Critical calculator elements not found, skipping calculator init.");
-                return; 
-            }
-
-            let basePrice = 89;
-            let propertySurcharge = 30;
-            let emergencyFee = 50;
-            
-            function updateTotalPrice() {
-                const total = basePrice + propertySurcharge + emergencyFee;
-                totalPriceElement.textContent = total;
-                basePriceElement.textContent = basePrice;
-                propertySurchargeElement.textContent = `£${propertySurcharge}`;
-                emergencyFeeElement.textContent = `£${emergencyFee}`;
-            }
-            
-            issueSelect.addEventListener('change', function() {
-                basePrice = parseInt(this.value);
-                updateTotalPrice();
-            });
-            
-            propertyTypeButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    propertyTypeButtons.forEach(btn => {
-                        btn.classList.remove('bg-cyan', 'text-navy', 'font-bold');
-                        btn.classList.add('bg-gray-800', 'text-white');
-                    });
-                    this.classList.remove('bg-gray-800', 'text-white');
-                    this.classList.add('bg-cyan', 'text-navy', 'font-bold');
-                    propertySurcharge = this.dataset.type === 'house' ? 30 : 0;
-                    updateTotalPrice();
-                });
-            });
-            
-            urgencyButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    urgencyButtons.forEach(btn => {
-                        btn.classList.remove('bg-cyan', 'text-navy', 'font-bold');
-                        btn.classList.add('bg-gray-800', 'text-white');
-                    });
-                    this.classList.remove('bg-gray-800', 'text-white');
-                    this.classList.add('bg-cyan', 'text-navy', 'font-bold');
-                    
-                    if (this.dataset.urgency === 'emergency') {
-                        emergencyFee = 50;
-                    } else if (this.dataset.urgency === '24') {
-                        emergencyFee = 25;
-                    } else {
-                        emergencyFee = 0;
-                    }
-                    updateTotalPrice();
-                });
-            });
-
-            // ELITE LEAD CAPTURE LOGIC (for Client Preview)
-            quoteScheduleButton.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const total = totalPriceElement.textContent;
-                const service = issueSelect.options[issueSelect.selectedIndex].textContent.split('(')[0].trim();
-                const propertyElement = document.querySelector('.property-type.bg-cyan');
-                const urgencyElement = document.querySelector('.urgency-level.bg-cyan');
-
-                const propertyType = propertyElement ? propertyElement.dataset.type : 'N/A';
-                const urgency = urgencyElement ? urgencyElement.dataset.urgency : 'N/A';
-                
-                const leadMessage = `
-========================================
-🔥 NEW HIGH-INTENT LEAD CAPTURED! 🔥
-========================================
-
-SERVICE: ${service}
-PROPERTY: ${propertyType.charAt(0).toUpperCase() + propertyType.slice(1)}
-URGENCY: ${urgency.toUpperCase()}
-QUOTED PRICE: £${total}
-
----
-
-(In the live site, this data would be POSTed to your
-API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
-
-========================================
-`;
-                
-                alert(leadMessage);
-            });
-            
-            updateTotalPrice();
-        }
-        
-        function initSmoothScrolling() {
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        }
-
-        function animateCounters() {
-            const counters = document.querySelectorAll('.stat-counter');
-            
-            counters.forEach(counter => {
-                const isRating = counter.textContent.includes('★');
-                const target = parseFloat(counter.textContent.replace('★', ''));
-                let current = 0;
-                const increment = target / 50;
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        counter.textContent = target.toFixed(isRating ? 1 : 0) + (isRating ? '★' : '');
-                        clearInterval(timer);
-                    } else {
-                        counter.textContent = isRating ? current.toFixed(1) : Math.floor(current);
-                    }
-                }, 30);
-            });
-        }
-        
-        // 2. CORE ELITE INITIALIZATION FUNCTION
-        function eliteInit() {
-            createParticles();
-            initPricingCalculator();
-            initSmoothScrolling();
-            
-            // Elite Phone & Link Updater 
-            document.querySelectorAll('.phone-number-display').forEach(el => {
-                el.textContent = CLIENT_PHONE_FORMATTED;
-            });
-            
-            // FIX: Target all a[href^="tel:"] and set their href to the raw number
-            document.querySelectorAll('a[href^="tel:"]').forEach(a => {
-                a.setAttribute('href', `tel:${CLIENT_PHONE_RAW}`);
-            });
-            
-            // Elite Button Handler Attachments (Simple alerts for demo)
-            document.querySelectorAll('.service-book-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    alert("Lead form placeholder: In the live site, this would open a detailed booking modal to collect customer contact information for the selected service.");
-                });
-            });
-            
-            document.querySelectorAll('button').forEach(button => {
-                if (button.textContent.includes('READ ALL REVIEWS') || button.textContent.includes('TEXT FOR QUOTE')) {
-                     button.addEventListener('click', function() {
-                        alert("In a real implementation, this would navigate to the reviews page or initiate a text/chat service.");
-                    });
-                }
-            });
-
-            // Animate counters after a short delay
-            setTimeout(animateCounters, 500);
-        }
-
-        // Use DOMContentLoaded as the most reliable trigger
-        document.addEventListener('DOMContentLoaded', eliteInit);
-    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
         
@@ -413,7 +142,7 @@ API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
                         <div class="text-cyan font-bold text-lg phone-number-display">020-8123-4567</div>
                         <div class="text-xs text-gray-300">24/7 Emergency Line</div>
                     </div>
-                    <a href="tel:02081234567" class="bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                    <a href="tel:02081234567" class="js-call-link bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                         CALL NOW
                     </a>
                 </div>
@@ -432,7 +161,7 @@ API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
                 </p>
                 
                 <div class="mb-12">
-                    <a href="tel:02081234567" class="emergency-btn bg-cyan text-navy font-black text-2xl md:text-3xl py-5 px-10 rounded-full mb-6 hover:scale-105 transition-transform duration-300">
+                    <a href="tel:02081234567" class="js-call-link emergency-btn bg-cyan text-navy font-black text-2xl md:text-3xl py-5 px-10 rounded-full mb-6 hover:scale-105 transition-transform duration-300">
                         CALL NOW <span class="phone-number-display">020-8123-4567</span>
                     </a>
                     
@@ -691,7 +420,7 @@ API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
                 </div>
                 
                 <div class="mt-6 md:mt-0">
-                    <button class="bg-cyan text-navy font-bold py-3 px-8 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                    <button class="js-review-btn bg-cyan text-navy font-bold py-3 px-8 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                         READ ALL REVIEWS
                     </button>
                 </div>
@@ -863,10 +592,10 @@ API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
                 </p>
                 
                 <div class="flex flex-col md:flex-row justify-center gap-6">
-                    <a href="tel:02081234567" class="emergency-btn bg-emergency-red text-white font-black text-2xl py-5 px-10 rounded-full hover:scale-105 transition-transform duration-300">
+                    <a href="tel:02081234567" class="js-call-link emergency-btn bg-emergency-red text-white font-black text-2xl py-5 px-10 rounded-full hover:scale-105 transition-transform duration-300">
                         <i class="fas fa-phone-alt mr-3"></i> CALL <span class="phone-number-display">020-8123-4567</span>
                     </a>
-                    <button class="bg-cyan text-navy font-black text-2xl py-5 px-10 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                    <button class="js-text-quote-btn bg-cyan text-navy font-black text-2xl py-5 px-10 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                         <i class="fas fa-comment-alt mr-3"></i> TEXT FOR QUOTE
                     </button>
                 </div>
@@ -986,5 +715,275 @@ API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
             </div>
         </div>
     </footer>
+    
+    <script>
+        // ELITE FIX: All script moved to the end of the body for max reliability.
+        
+        // ====================================================================
+        //  ELITE CLIENT CUSTOMIZATION VARIABLES
+        // ====================================================================
+        const CLIENT_PHONE_RAW = "02081234567"; // Raw number for tel: link (no spaces/dashes)
+        const CLIENT_PHONE_FORMATTED = "020-8123-4567"; // Display number
+        const CLIENT_LEAD_EMAIL = "help@rapidresponseplumbing.co.uk"; // The email where leads will be sent
+        // ====================================================================
+        
+        // 1. Initialize Tailwind Config (Wrapped for Safety)
+        try {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            'navy': '#0a0a1a',
+                            'cyan': '#00f5ff',
+                            'dark-cyan': '#00c2cc',
+                            'emergency-red': '#ff3b30',
+                            'glass': 'rgba(255, 255, 255, 0.05)',
+                            'glass-dark': 'rgba(0, 0, 0, 0.3)'
+                        },
+                        animation: {
+                            'pulse-glow': 'pulse-glow 2s infinite',
+                            'float': 'float 6s ease-in-out infinite',
+                            'glow': 'glow 2s ease-in-out infinite alternate',
+                            'slide-up': 'slide-up 0.5s ease-out',
+                        },
+                        keyframes: {
+                            'pulse-glow': {
+                                '0%, 100%': { 
+                                    'box-shadow': '0 0 5px #00f5ff, 0 0 10px #00f5ff, 0 0 15px #00f5ff, 0 0 20px #00f5ff' 
+                                },
+                                '50%': { 
+                                    'box-shadow': '0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 30px #00f5ff, 0 0 40px #00f5ff' 
+                                }
+                            },
+                            'float': {
+                                '0%, 100%': { transform: 'translateY(0)' },
+                                '50%': { transform: 'translateY(-20px)' }
+                            },
+                            'glow': {
+                                '0%': { 
+                                    'box-shadow': '0 0 5px #00f5ff, 0 0 10px #00f5ff' 
+                                },
+                            '100%': { 
+                                    'box-shadow': '0 0 15px #00f5ff, 0 0 30px #00f5ff' 
+                                }
+                            },
+                            'slide-up': {
+                                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                                '100%': { transform: 'translateY(0)', opacity: '1' }
+                            },
+                        },
+                        backdropBlur: {
+                            'xs': '2px',
+                        }
+                    }
+                }
+            }
+        } catch(e) {
+            console.warn("Tailwind config failed to load, style may be missing, but button functions will proceed.");
+        }
+        
+        // --- Core Functions ---
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            if (!container) return; 
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 150 + 50;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                particle.style.opacity = Math.random() * 0.1 + 0.05;
+                container.appendChild(particle);
+            }
+        }
+        
+        function initPricingCalculator() {
+            const issueSelect = document.getElementById('issue-select');
+            const basePriceElement = document.getElementById('base-price');
+            const propertySurchargeElement = document.getElementById('property-surcharge');
+            const emergencyFeeElement = document.getElementById('emergency-fee');
+            const totalPriceElement = document.getElementById('total-price');
+            const quoteScheduleButton = document.getElementById('quote-schedule-btn'); 
+            
+            const propertyTypeButtons = document.querySelectorAll('.property-type');
+            const urgencyButtons = document.querySelectorAll('.urgency-level');
+            
+            if (!issueSelect || !basePriceElement || !totalPriceElement || !quoteScheduleButton || !propertySurchargeElement || !emergencyFeeElement) {
+                console.error("Critical calculator elements not found, skipping calculator init.");
+                return; 
+            }
+
+            let basePrice = 89;
+            let propertySurcharge = 30;
+            let emergencyFee = 50;
+            
+            function updateTotalPrice() {
+                const total = basePrice + propertySurcharge + emergencyFee;
+                totalPriceElement.textContent = total;
+                basePriceElement.textContent = basePrice;
+                propertySurchargeElement.textContent = `£${propertySurcharge}`;
+                emergencyFeeElement.textContent = `£${emergencyFee}`;
+            }
+            
+            issueSelect.addEventListener('change', function() {
+                basePrice = parseInt(this.value);
+                updateTotalPrice();
+            });
+            
+            propertyTypeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    propertyTypeButtons.forEach(btn => {
+                        btn.classList.remove('bg-cyan', 'text-navy', 'font-bold');
+                        btn.classList.add('bg-gray-800', 'text-white');
+                    });
+                    this.classList.remove('bg-gray-800', 'text-white');
+                    this.classList.add('bg-cyan', 'text-navy', 'font-bold');
+                    propertySurcharge = this.dataset.type === 'house' ? 30 : 0;
+                    updateTotalPrice();
+                });
+            });
+            
+            urgencyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    urgencyButtons.forEach(btn => {
+                        btn.classList.remove('bg-cyan', 'text-navy', 'font-bold');
+                        btn.classList.add('bg-gray-800', 'text-white');
+                    });
+                    this.classList.remove('bg-gray-800', 'text-white');
+                    this.classList.add('bg-cyan', 'text-navy', 'font-bold');
+                    
+                    if (this.dataset.urgency === 'emergency') {
+                        emergencyFee = 50;
+                    } else if (this.dataset.urgency === '24') {
+                        emergencyFee = 25;
+                    } else {
+                        emergencyFee = 0;
+                    }
+                    updateTotalPrice();
+                });
+            });
+
+            // ELITE LEAD CAPTURE LOGIC
+            quoteScheduleButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const total = totalPriceElement.textContent;
+                const service = issueSelect.options[issueSelect.selectedIndex].textContent.split('(')[0].trim();
+                const propertyElement = document.querySelector('.property-type.bg-cyan');
+                const urgencyElement = document.querySelector('.urgency-level.bg-cyan');
+
+                const propertyType = propertyElement ? propertyElement.dataset.type : 'N/A';
+                const urgency = urgencyElement ? urgencyElement.dataset.urgency : 'N/A';
+                
+                const leadMessage = `
+========================================
+🔥 NEW HIGH-INTENT LEAD CAPTURED! 🔥
+========================================
+
+SERVICE: ${service}
+PROPERTY: ${propertyType.charAt(0).toUpperCase() + propertyType.slice(1)}
+URGENCY: ${urgency.toUpperCase()}
+QUOTED PRICE: £${total}
+
+---
+
+(In the live site, this data would be POSTed to your
+API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
+
+========================================
+`;
+                
+                alert(leadMessage);
+            });
+            
+            updateTotalPrice();
+        }
+        
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-counter');
+            
+            counters.forEach(counter => {
+                const isRating = counter.textContent.includes('★');
+                const target = parseFloat(counter.textContent.replace('★', ''));
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toFixed(isRating ? 1 : 0) + (isRating ? '★' : '');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = isRating ? current.toFixed(1) : Math.floor(current);
+                    }
+                }, 30);
+            });
+        }
+        
+        // 2. CORE ELITE INITIALIZATION FUNCTION
+        function eliteInit() {
+            createParticles();
+            initPricingCalculator();
+            initSmoothScrolling();
+            
+            // Elite Phone & Link Updater 
+            document.querySelectorAll('.phone-number-display').forEach(el => {
+                el.textContent = CLIENT_PHONE_FORMATTED;
+            });
+            
+            // FIX: Set href for all call links using the dedicated class
+            document.querySelectorAll('.js-call-link').forEach(a => {
+                a.setAttribute('href', `tel:${CLIENT_PHONE_RAW}`);
+            });
+            
+            // Elite Button Handler Attachments (Simple alerts for demo)
+            document.querySelectorAll('.service-book-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert("Lead form placeholder: In the live site, this would open a detailed booking modal to collect customer contact information for the selected service.");
+                });
+            });
+            
+            // Handler for the Review and Text buttons
+            document.querySelectorAll('.js-review-btn').forEach(button => {
+                 button.addEventListener('click', function() {
+                    alert("In a real implementation, this would navigate to the reviews page.");
+                });
+            });
+            document.querySelectorAll('.js-text-quote-btn').forEach(button => {
+                 button.addEventListener('click', function() {
+                    alert("In a real implementation, this would initiate a text/chat service.");
+                });
+            });
+
+            // Animate counters after a short delay
+            setTimeout(animateCounters, 500);
+        }
+
+        // Use DOMContentLoaded as the most reliable trigger
+        document.addEventListener('DOMContentLoaded', eliteInit);
+    </script>
 </body>
 </html>
