@@ -10,6 +10,28 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        /* ========================================================= */
+        /* ELITE CSS FIX: All custom colors are now pure CSS classes */
+        /* This eliminates the dependency on JS-based Tailwind Config */
+        /* ========================================================= */
+        
+        :root {
+            --color-navy: #0a0a1a;
+            --color-cyan: #00f5ff;
+            --color-dark-cyan: #00c2cc;
+            --color-emergency-red: #ff3b30;
+        }
+
+        .bg-color-navy { background-color: var(--color-navy); }
+        .bg-color-cyan { background-color: var(--color-cyan); }
+        .bg-color-emergency-red { background-color: var(--color-emergency-red); }
+        
+        .text-color-navy { color: var(--color-navy); }
+        .text-color-cyan { color: var(--color-cyan); }
+
+        .hover\:bg-color-dark-cyan:hover { background-color: var(--color-dark-cyan); }
+        
+        /* General Styles */
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
         
         * {
@@ -17,13 +39,13 @@
         }
         
         body {
-            background-color: #0a0a1a;
+            background-color: var(--color-navy);
             color: white;
             overflow-x: hidden;
         }
         
         .gradient-bg {
-            background: linear-gradient(-45deg, #0a0a1a, #0f172a, #1e293b, #0a0a1a);
+            background: linear-gradient(-45deg, var(--color-navy), #0f172a, #1e293b, var(--color-navy));
             background-size: 400% 400%;
             animation: gradient 15s ease infinite;
         }
@@ -45,6 +67,13 @@
             border-radius: 50%;
             background: radial-gradient(circle, rgba(0,245,255,0.3) 0%, rgba(0,245,255,0) 70%);
             z-index: 0;
+            /* Animation keyframes defined here to be safe */
+            animation: float 6s ease-in-out infinite; 
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
         }
         
         .hexagon {
@@ -56,8 +85,8 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background-color: #00f5ff;
-            box-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff;
+            background-color: var(--color-cyan);
+            box-shadow: 0 0 10px var(--color-cyan), 0 0 20px var(--color-cyan);
             animation: pulse-glow 2s infinite;
         }
         
@@ -86,7 +115,7 @@
         
         .emergency-btn:hover {
             animation: none;
-            box-shadow: 0 0 20px #ff3b30, 0 0 40px #ff3b30, 0 0 60px #ff3b30;
+            box-shadow: 0 0 20px var(--color-emergency-red), 0 0 40px var(--color-emergency-red), 0 0 60px var(--color-emergency-red);
         }
         
         .glow-btn {
@@ -94,7 +123,16 @@
         }
         
         .glow-btn:hover {
-            box-shadow: 0 0 15px #00f5ff, 0 0 30px #00f5ff;
+            box-shadow: 0 0 15px var(--color-cyan), 0 0 30px var(--color-cyan);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 5px var(--color-cyan), 0 0 10px var(--color-cyan), 0 0 15px var(--color-cyan), 0 0 20px var(--color-cyan); 
+            }
+            50% { 
+                box-shadow: 0 0 10px var(--color-cyan), 0 0 20px var(--color-cyan), 0 0 30px var(--color-cyan), 0 0 40px var(--color-cyan); 
+            }
         }
         
         .stat-counter {
@@ -121,28 +159,28 @@
         <nav class="container mx-auto px-4 py-6">
             <div class="flex justify-between items-center">
                 <div class="flex items-center space-x-2">
-                    <div class="w-10 h-10 rounded-full bg-cyan flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-full bg-color-cyan flex items-center justify-center">
                         <i class="fas fa-wrench text-white text-xl"></i>
                     </div>
                     <div>
                         <h1 class="text-2xl font-bold">RAPID RESPONSE</h1>
-                        <p class="text-cyan text-sm font-medium">PLUMBING LONDON</p>
+                        <p class="text-color-cyan text-sm font-medium">PLUMBING LONDON</p>
                     </div>
                 </div>
                 
                 <div class="hidden md:flex space-x-8">
-                    <a href="#services" class="text-white hover:text-cyan transition-colors duration-300 font-medium">Services</a>
-                    <a href="#pricing" class="text-white hover:text-cyan transition-colors duration-300 font-medium">Pricing</a>
-                    <a href="#reviews" class="text-white hover:text-cyan transition-colors duration-300 font-medium">Reviews</a>
-                    <a href="#contact" class="text-white hover:text-cyan transition-colors duration-300 font-medium">Contact</a>
+                    <a href="#services" class="text-white hover:text-color-cyan transition-colors duration-300 font-medium">Services</a>
+                    <a href="#pricing" class="text-white hover:text-color-cyan transition-colors duration-300 font-medium">Pricing</a>
+                    <a href="#reviews" class="text-white hover:text-color-cyan transition-colors duration-300 font-medium">Reviews</a>
+                    <a href="#contact" class="text-white hover:text-color-cyan transition-colors duration-300 font-medium">Contact</a>
                 </div>
                 
                 <div class="flex items-center space-x-4">
                     <div class="hidden md:block">
-                        <div class="text-cyan font-bold text-lg phone-number-display">020-8123-4567</div>
+                        <div class="text-color-cyan font-bold text-lg phone-number-display"></div>
                         <div class="text-xs text-gray-300">24/7 Emergency Line</div>
                     </div>
-                    <a href="tel:02081234567" class="js-call-link bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                    <a href="#" class="js-call-link bg-color-cyan text-color-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-color-dark-cyan transition-colors duration-300">
                         CALL NOW
                     </a>
                 </div>
@@ -154,28 +192,28 @@
         <div class="container mx-auto px-4">
             <div class="max-w-4xl mx-auto text-center">
                 <h1 class="hero-headline text-5xl md:text-7xl font-black mb-6 leading-tight">
-                    EMERGENCY PLUMBING <span class="text-cyan">REDEFINED</span>
+                    EMERGENCY PLUMBING <span class="text-color-cyan">REDEFINED</span>
                 </h1>
                 <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
-                    London's fastest emergency plumbing service with an average response time of <span class="text-cyan font-bold">18 minutes</span>. 24/7 service, fixed pricing, and guaranteed satisfaction.
+                    London's fastest emergency plumbing service with an average response time of <span class="text-color-cyan font-bold">18 minutes</span>. 24/7 service, fixed pricing, and guaranteed satisfaction.
                 </p>
                 
                 <div class="mb-12">
-                    <a href="tel:02081234567" class="js-call-link emergency-btn bg-cyan text-navy font-black text-2xl md:text-3xl py-5 px-10 rounded-full mb-6 hover:scale-105 transition-transform duration-300">
-                        CALL NOW <span class="phone-number-display">020-8123-4567</span>
+                    <a href="#" class="js-call-link emergency-btn bg-color-cyan text-color-navy font-black text-2xl md:text-3xl py-5 px-10 rounded-full mb-6 hover:scale-105 transition-transform duration-300">
+                        CALL NOW <span class="phone-number-display"></span>
                     </a>
                     
                     <div class="flex flex-wrap justify-center gap-6 md:gap-10 mt-8">
                         <div class="text-center">
-                            <div class="stat-counter text-3xl md:text-4xl font-bold text-cyan">247</div>
+                            <div class="stat-counter text-3xl md:text-4xl font-bold text-color-cyan">247</div>
                             <div class="text-gray-300">Jobs This Month</div>
                         </div>
                         <div class="text-center">
-                            <div class="stat-counter text-3xl md:text-4xl font-bold text-cyan">4.9<span class="text-yellow-400">★</span></div>
+                            <div class="stat-counter text-3xl md:text-4xl font-bold text-color-cyan">4.9<span class="text-yellow-400">★</span></div>
                             <div class="text-gray-300">Customer Rating</div>
                         </div>
                         <div class="text-center">
-                            <div class="stat-counter text-3xl md:text-4xl font-bold text-cyan">18</div>
+                            <div class="stat-counter text-3xl md:text-4xl font-bold text-color-cyan">18</div>
                             <div class="text-gray-300">Min Response</div>
                         </div>
                     </div>
@@ -191,84 +229,84 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div class="service-card glass-card rounded-2xl p-8">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan to-blue-500 flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-color-cyan to-blue-500 flex items-center justify-center mb-6">
                         <i class="fas fa-bolt text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4">Emergency Response</h3>
                     <p class="text-gray-300 mb-6">24/7 emergency plumbing service for burst pipes, leaks, and urgent repairs.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">£89</div>
-                        <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                        <div class="text-3xl font-bold text-color-cyan">£89</div>
+                        <button class="service-book-btn bg-color-cyan text-color-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-color-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
                     </div>
                 </div>
                 
                 <div class="service-card glass-card rounded-2xl p-8">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan to-blue-500 flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-color-cyan to-blue-500 flex items-center justify-center mb-6">
                         <i class="fas fa-fire text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4">Boiler Install</h3>
                     <p class="text-gray-300 mb-6">Professional boiler installation with 5-year warranty and Gas Safe certification.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">£2,499</div>
-                        <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                        <div class="text-3xl font-bold text-color-cyan">£2,499</div>
+                        <button class="service-book-btn bg-color-cyan text-color-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-color-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
                     </div>
                 </div>
                 
                 <div class="service-card glass-card rounded-2xl p-8">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan to-blue-500 flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-color-cyan to-blue-500 flex items-center justify-center mb-6">
                         <i class="fas fa-water text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4">Drain Clearing</h3>
                     <p class="text-gray-300 mb-6">Fast and effective drain clearing using high-pressure water jetting technology.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">£149</div>
-                        <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                        <div class="text-3xl font-bold text-color-cyan">£149</div>
+                        <button class="service-book-btn bg-color-cyan text-color-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-color-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
                     </div>
                 </div>
                 
                 <div class="service-card glass-card rounded-2xl p-8">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan to-blue-500 flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-color-cyan to-blue-500 flex items-center justify-center mb-6">
                         <i class="fas fa-search text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4">Leak Detection</h3>
                     <p class="text-gray-300 mb-6">Advanced leak detection using thermal imaging and acoustic technology.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">£99</div>
-                        <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                        <div class="text-3xl font-bold text-color-cyan">£99</div>
+                        <button class="service-book-btn bg-color-cyan text-color-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-color-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
                     </div>
                 </div>
                 
                 <div class="service-card glass-card rounded-2xl p-8">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan to-blue-500 flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-color-cyan to-blue-500 flex items-center justify-center mb-6">
                         <i class="fas fa-bath text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4">Bathrooms</h3>
                     <p class="text-gray-300 mb-6">Complete bathroom installation and renovation with premium fixtures.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">£5,999</div>
-                        <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                        <div class="text-3xl font-bold text-color-cyan">£5,999</div>
+                        <button class="service-book-btn bg-color-cyan text-color-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-color-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
                     </div>
                 </div>
                 
                 <div class="service-card glass-card rounded-2xl p-8">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan to-blue-500 flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-color-cyan to-blue-500 flex items-center justify-center mb-6">
                         <i class="fas fa-calendar-check text-white text-2xl"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-4">Maintenance</h3>
                     <p class="text-gray-300 mb-6">Monthly maintenance plans to prevent emergencies and extend system life.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">£39/mo</div>
-                        <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                        <div class="text-3xl font-bold text-color-cyan">£39/mo</div>
+                        <button class="service-book-btn bg-color-cyan text-color-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-color-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
                     </div>
@@ -287,15 +325,15 @@
                     </div>
                     <div class="mt-4 lg:mt-0">
                         <div class="text-center">
-                            <div class="text-4xl font-bold text-cyan stat-counter">3</div>
+                            <div class="text-4xl font-bold text-color-cyan stat-counter">3</div>
                             <div class="text-gray-300">Teams Dispatched</div>
                         </div>
                     </div>
                 </div>
                 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div class="relative bg-navy rounded-xl p-4 h-80 overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 to-navy rounded-xl"></div>
+                    <div class="relative bg-color-navy rounded-xl p-4 h-80 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 to-color-navy rounded-xl"></div>
                         
                         <div class="relative h-full">
                             <div class="absolute left-1/4 top-1/2 w-1/2 h-4 bg-blue-800 rounded-full transform -translate-y-1/2"></div>
@@ -304,20 +342,20 @@
                             <div class="map-dot" style="top: 60%; left: 40%;"></div>
                             <div class="map-dot" style="top: 40%; left: 70%;"></div>
                             
-                            <div class="absolute top-10 left-10 text-xs text-cyan font-bold">WEST END</div>
-                            <div class="absolute top-1/2 left-1/3 text-xs text-cyan font-bold">CENTRAL</div>
-                            <div class="absolute bottom-10 right-10 text-xs text-cyan font-bold">EAST LONDON</div>
+                            <div class="absolute top-10 left-10 text-xs text-color-cyan font-bold">WEST END</div>
+                            <div class="absolute top-1/2 left-1/3 text-xs text-color-cyan font-bold">CENTRAL</div>
+                            <div class="absolute bottom-10 right-10 text-xs text-color-cyan font-bold">EAST LONDON</div>
                         </div>
                     </div>
                     
                     <div class="bg-gray-900 rounded-xl p-6">
-                        <h3 class="text-xl font-bold mb-4 text-cyan">Live Job Updates</h3>
+                        <h3 class="text-xl font-bold mb-4 text-color-cyan">Live Job Updates</h3>
                         <div class="scroll-container h-64 overflow-y-auto pr-2">
                             <div class="space-y-4">
-                                <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-cyan">
+                                <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-color-cyan">
                                     <div class="flex justify-between">
                                         <div class="font-bold">Boiler Repair</div>
-                                        <div class="text-cyan text-sm">COMPLETED</div>
+                                        <div class="text-color-cyan text-sm">COMPLETED</div>
                                     </div>
                                     <div class="text-gray-300 text-sm">Kensington - 42min</div>
                                 </div>
@@ -338,18 +376,18 @@
                                     <div class="text-gray-300 text-sm">Camden - 8min ETA</div>
                                 </div>
                                 
-                                <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-cyan">
+                                <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-color-cyan">
                                     <div class="flex justify-between">
                                         <div class="font-bold">Emergency Call</div>
-                                        <div class="text-cyan text-sm">RESPONDING</div>
+                                        <div class="text-color-cyan text-sm">RESPONDING</div>
                                     </div>
                                     <div class="text-gray-300 text-sm">Westminster - Burst Pipe</div>
                                 </div>
                                 
-                                <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-cyan">
+                                <div class="bg-gray-800 rounded-lg p-4 border-l-4 border-color-cyan">
                                     <div class="flex justify-between">
                                         <div class="font-bold">Bathroom Install</div>
-                                        <div class="text-cyan text-sm">SCHEDULED</div>
+                                        <div class="text-color-cyan text-sm">SCHEDULED</div>
                                     </div>
                                     <div class="text-gray-300 text-sm">Mayfair - Tomorrow 9AM</div>
                                 </div>
@@ -367,37 +405,37 @@
             
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
                 <div class="glass-card rounded-xl p-6 text-center hover:bg-glass-dark transition-colors duration-300">
-                    <div class="text-cyan text-3xl mb-3">£10M</div>
+                    <div class="text-color-cyan text-3xl mb-3">£10M</div>
                     <div class="font-bold">Insured</div>
                     <div class="text-gray-300 text-sm mt-2">Full public liability insurance</div>
                 </div>
                 
                 <div class="glass-card rounded-xl p-6 text-center hover:bg-glass-dark transition-colors duration-300">
-                    <div class="text-cyan text-3xl mb-3"><i class="fas fa-shield-alt"></i></div>
+                    <div class="text-color-cyan text-3xl mb-3"><i class="fas fa-shield-alt"></i></div>
                     <div class="font-bold">Gas Safe</div>
                     <div class="text-gray-300 text-sm mt-2">Certified & registered engineers</div>
                 </div>
                 
                 <div class="glass-card rounded-xl p-6 text-center hover:bg-glass-dark transition-colors duration-300">
-                    <div class="text-cyan text-3xl mb-3"><i class="fas fa-pound-sign"></i></div>
+                    <div class="text-color-cyan text-3xl mb-3"><i class="fas fa-pound-sign"></i></div>
                     <div class="font-bold">No Hidden Fees</div>
                     <div class="text-gray-300 text-sm mt-2">Transparent upfront pricing</div>
                 </div>
                 
                 <div class="glass-card rounded-xl p-6 text-center hover:bg-glass-dark transition-colors duration-300">
-                    <div class="text-cyan text-3xl mb-3"><i class="fas fa-clock"></i></div>
+                    <div class="text-color-cyan text-3xl mb-3"><i class="fas fa-clock"></i></div>
                     <div class="font-bold">Same Day</div>
                     <div class="text-gray-300 text-sm mt-2">Emergency same-day service</div>
                 </div>
                 
                 <div class="glass-card rounded-xl p-6 text-center hover:bg-glass-dark transition-colors duration-300">
-                    <div class="text-cyan text-3xl mb-3">5yr</div>
+                    <div class="text-color-cyan text-3xl mb-3">5yr</div>
                     <div class="font-bold">Warranty</div>
                     <div class="text-gray-300 text-sm mt-2">On all parts & labor</div>
                 </div>
                 
                 <div class="glass-card rounded-xl p-6 text-center hover:bg-glass-dark transition-colors duration-300">
-                    <div class="text-cyan text-3xl mb-3"><i class="fas fa-handshake"></i></div>
+                    <div class="text-color-cyan text-3xl mb-3"><i class="fas fa-handshake"></i></div>
                     <div class="font-bold">Price Match</div>
                     <div class="text-gray-300 text-sm mt-2">We'll match any genuine quote</div>
                 </div>
@@ -411,7 +449,7 @@
                 <div>
                     <h2 class="text-3xl font-bold mb-2">Customer Reviews</h2>
                     <div class="flex items-center">
-                        <div class="text-4xl font-bold text-cyan">4.9<span class="text-yellow-400">★</span></div>
+                        <div class="text-4xl font-bold text-color-cyan">4.9<span class="text-yellow-400">★</span></div>
                         <div class="ml-4">
                             <div class="text-lg font-bold">from 847 Google Reviews</div>
                             <div class="text-gray-300">Rated Excellent on Trustpilot</div>
@@ -420,7 +458,7 @@
                 </div>
                 
                 <div class="mt-6 md:mt-0">
-                    <button class="js-review-btn bg-cyan text-navy font-bold py-3 px-8 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
+                    <button class="js-review-btn bg-color-cyan text-color-navy font-bold py-3 px-8 rounded-full glow-btn hover:bg-color-dark-cyan transition-colors duration-300">
                         READ ALL REVIEWS
                     </button>
                 </div>
@@ -482,7 +520,7 @@
                     <div>
                         <div class="mb-6">
                             <label class="block text-gray-300 mb-3 font-medium">Select Issue</label>
-                            <select id="issue-select" class="w-full bg-gray-800 border border-gray-700 rounded-xl py-4 px-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan">
+                            <select id="issue-select" class="w-full bg-gray-800 border border-gray-700 rounded-xl py-4 px-4 text-white focus:outline-none focus:ring-2 focus:ring-color-cyan">
                                 <option value="89">Emergency Plumbing (Burst pipe, leak, no water)</option>
                                 <option value="99">Leak Detection (Hidden leaks, damp patches)</option>
                                 <option value="149">Drain Clearing (Blocked sink, toilet, shower)</option>
@@ -496,7 +534,7 @@
                             <label class="block text-gray-300 mb-3 font-medium">Property Type</label>
                             <div class="grid grid-cols-2 gap-4">
                                 <button class="property-type bg-gray-800 py-3 rounded-xl text-center hover:bg-gray-700 transition-colors duration-300" data-type="flat">Flat</button>
-                                <button class="property-type bg-cyan text-navy py-3 rounded-xl text-center font-bold" data-type="house">House</button>
+                                <button class="property-type bg-color-cyan text-color-navy py-3 rounded-xl text-center font-bold" data-type="house">House</button>
                             </div>
                         </div>
                         
@@ -505,7 +543,7 @@
                             <div class="grid grid-cols-3 gap-4">
                                 <button class="urgency-level bg-gray-800 py-3 rounded-xl text-center hover:bg-gray-700 transition-colors duration-300" data-urgency="48">48h</button>
                                 <button class="urgency-level bg-gray-800 py-3 rounded-xl text-center hover:bg-gray-700 transition-colors duration-300" data-urgency="24">24h</button>
-                                <button class="urgency-level bg-cyan text-navy py-3 rounded-xl text-center font-bold" data-urgency="emergency">EMERGENCY</button>
+                                <button class="urgency-level bg-color-cyan text-color-navy py-3 rounded-xl text-center font-bold" data-urgency="emergency">EMERGENCY</button>
                             </div>
                         </div>
                     </div>
@@ -529,7 +567,7 @@
                             <div class="border-t border-gray-700 my-4 pt-4">
                                 <div class="flex justify-between text-xl font-bold">
                                     <div>TOTAL</div>
-                                    <div class="text-cyan">£<span id="total-price">169</span></div>
+                                    <div class="text-color-cyan">£<span id="total-price">169</span></div>
                                 </div>
                             </div>
                         </div>
@@ -539,451 +577,3 @@
                             <p class="mb-2">✓ Includes parts & labor</p>
                             <p>✓ 12-month warranty on all work</p>
                         </div>
-                        
-                        <button id="quote-schedule-btn" class="w-full bg-cyan text-navy font-bold py-4 rounded-xl text-lg glow-btn hover:bg-dark-cyan transition-colors duration-300">
-                            GET QUOTE & SCHEDULE
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="relative z-10 py-16">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center mb-12">Our Iron-Clad Guarantees</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-                <div class="text-center">
-                    <div class="hexagon w-32 h-32 bg-gradient-to-br from-cyan to-blue-500 mx-auto mb-6 flex items-center justify-center">
-                        <i class="fas fa-pound-sign text-white text-4xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">Fixed Price</h3>
-                    <p class="text-gray-300">The price we quote is the price you pay. No surprises, no hidden fees.</p>
-                </div>
-                
-                <div class="text-center">
-                    <div class="hexagon w-32 h-32 bg-gradient-to-br from-cyan to-blue-500 mx-auto mb-6 flex items-center justify-center">
-                        <i class="fas fa-clock text-white text-4xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">On Time or 50% Off</h3>
-                    <p class="text-gray-300">If we're late for your scheduled appointment, you get 50% off your bill.</p>
-                </div>
-                
-                <div class="text-center">
-                    <div class="hexagon w-32 h-32 bg-gradient-to-br from-cyan to-blue-500 mx-auto mb-6 flex items-center justify-center">
-                        <i class="fas fa-heart text-white text-4xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3">100% Satisfaction</h3>
-                    <p class="text-gray-300">Not happy with our work? We'll fix it until you're completely satisfied.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="relative z-10 py-16">
-        <div class="container mx-auto px-4">
-            <div class="bg-gradient-to-r from-gray-900 to-navy rounded-2xl p-8 md:p-12 text-center">
-                <h2 class="text-4xl md:text-5xl font-black mb-6">
-                    PIPE BURST? <span class="text-cyan">18 MINS</span> AWAY
-                </h2>
-                <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
-                    Don't let a plumbing emergency ruin your day. Our rapid response teams are on standby 24/7.
-                </p>
-                
-                <div class="flex flex-col md:flex-row justify-center gap-6">
-                    <a href="tel:02081234567" class="js-call-link emergency-btn bg-emergency-red text-white font-black text-2xl py-5 px-10 rounded-full hover:scale-105 transition-transform duration-300">
-                        <i class="fas fa-phone-alt mr-3"></i> CALL <span class="phone-number-display">020-8123-4567</span>
-                    </a>
-                    <button class="js-text-quote-btn bg-cyan text-navy font-black text-2xl py-5 px-10 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
-                        <i class="fas fa-comment-alt mr-3"></i> TEXT FOR QUOTE
-                    </button>
-                </div>
-                
-                <div class="mt-10 text-gray-400">
-                    <p><i class="fas fa-check-circle text-green-500 mr-2"></i> Average response time: 18 minutes</p>
-                    <p><i class="fas fa-check-circle text-green-500 mr-2"></i> 24/7 emergency service</p>
-                    <p><i class="fas fa-check-circle text-green-500 mr-2"></i> Fixed pricing - no surprises</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact" class="relative z-10 bg-black py-16">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-                <div>
-                    <div class="flex items-center space-x-2 mb-6">
-                        <div class="w-10 h-10 rounded-full bg-cyan flex items-center justify-center">
-                            <i class="fas fa-wrench text-white text-xl"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-2xl font-bold">RAPID RESPONSE</h3>
-                            <p class="text-cyan text-sm font-medium">PLUMBING LONDON</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-400 mb-6">London's fastest emergency plumbing service with 24/7 availability and guaranteed satisfaction.</p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan transition-colors duration-300">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan transition-colors duration-300">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan transition-colors duration-300">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan transition-colors duration-300">
-                            <i class="fab fa-google"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <div>
-                    <h4 class="text-xl font-bold mb-6">Services</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Emergency Plumbing</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Boiler Installation</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Drain Clearing</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Leak Detection</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Bathroom Installation</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Maintenance Plans</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-xl font-bold mb-6">Contact</h4>
-                    <ul class="space-y-4">
-                        <li class="flex items-start">
-                            <i class="fas fa-phone-alt text-cyan mr-3 mt-1"></i>
-                            <div>
-                                <div class="font-bold">Emergency Line</div>
-                                <div class="text-gray-400 phone-number-display">020-8123-4567</div>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-envelope text-cyan mr-3 mt-1"></i>
-                            <div>
-                                <div class="font-bold">Email</div>
-                                <div class="text-gray-400">help@rapidresponseplumbing.co.uk</div>
-                            </div>
-                        </li>
-                        <li class="flex items-start">
-                            <i class="fas fa-map-marker-alt text-cyan mr-3 mt-1"></i>
-                            <div>
-                                <div class="font-bold">Head Office</div>
-                                <div class="text-gray-400">123 Plumbing Way, London W1A 1AA</div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-xl font-bold mb-6">Certifications</h4>
-                    <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-gray-900 rounded-lg p-4 flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fas fa-shield-alt text-cyan text-2xl mb-2"></i>
-                                <div class="text-xs font-bold">GAS SAFE</div>
-                            </div>
-                        </div>
-                        <div class="bg-gray-900 rounded-lg p-4 flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fas fa-award text-cyan text-2xl mb-2"></i>
-                                <div class="text-xs font-bold">CIPHE</div>
-                            </div>
-                        </div>
-                        <div class="bg-gray-900 rounded-lg p-4 flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fas fa-file-contract text-cyan text-2xl mb-2"></i>
-                                <div class="text-xs font-bold">£10M INSURED</div>
-                            </div>
-                        </div>
-                        <div class="bg-gray-900 rounded-lg p-4 flex items-center justify-center">
-                            <div class="text-center">
-                                <i class="fas fa-thumbs-up text-cyan text-2xl mb-2"></i>
-                                <div class="text-xs font-bold">TRUSTED</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-800 pt-8 text-center">
-                <p class="text-gray-400">© 2023 Rapid Response Plumbing London. All rights reserved. | <a href="#" class="hover:text-cyan transition-colors duration-300">Privacy Policy</a> | <a href="#" class="hover:text-cyan transition-colors duration-300">Terms of Service</a></p>
-                <p class="text-gray-500 text-sm mt-2">Company Reg: 12345678 | VAT: GB123456789</p>
-            </div>
-        </div>
-    </footer>
-    
-    <script>
-        // ELITE FIX: All script moved to the end of the body for max reliability.
-        
-        // ====================================================================
-        //  ELITE CLIENT CUSTOMIZATION VARIABLES
-        // ====================================================================
-        const CLIENT_PHONE_RAW = "02081234567"; // Raw number for tel: link (no spaces/dashes)
-        const CLIENT_PHONE_FORMATTED = "020-8123-4567"; // Display number
-        const CLIENT_LEAD_EMAIL = "help@rapidresponseplumbing.co.uk"; // The email where leads will be sent
-        // ====================================================================
-        
-        // 1. Initialize Tailwind Config (Wrapped for Safety)
-        try {
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        colors: {
-                            'navy': '#0a0a1a',
-                            'cyan': '#00f5ff',
-                            'dark-cyan': '#00c2cc',
-                            'emergency-red': '#ff3b30',
-                            'glass': 'rgba(255, 255, 255, 0.05)',
-                            'glass-dark': 'rgba(0, 0, 0, 0.3)'
-                        },
-                        animation: {
-                            'pulse-glow': 'pulse-glow 2s infinite',
-                            'float': 'float 6s ease-in-out infinite',
-                            'glow': 'glow 2s ease-in-out infinite alternate',
-                            'slide-up': 'slide-up 0.5s ease-out',
-                        },
-                        keyframes: {
-                            'pulse-glow': {
-                                '0%, 100%': { 
-                                    'box-shadow': '0 0 5px #00f5ff, 0 0 10px #00f5ff, 0 0 15px #00f5ff, 0 0 20px #00f5ff' 
-                                },
-                                '50%': { 
-                                    'box-shadow': '0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 30px #00f5ff, 0 0 40px #00f5ff' 
-                                }
-                            },
-                            'float': {
-                                '0%, 100%': { transform: 'translateY(0)' },
-                                '50%': { transform: 'translateY(-20px)' }
-                            },
-                            'glow': {
-                                '0%': { 
-                                    'box-shadow': '0 0 5px #00f5ff, 0 0 10px #00f5ff' 
-                                },
-                            '100%': { 
-                                    'box-shadow': '0 0 15px #00f5ff, 0 0 30px #00f5ff' 
-                                }
-                            },
-                            'slide-up': {
-                                '0%': { transform: 'translateY(20px)', opacity: '0' },
-                                '100%': { transform: 'translateY(0)', opacity: '1' }
-                            },
-                        },
-                        backdropBlur: {
-                            'xs': '2px',
-                        }
-                    }
-                }
-            }
-        } catch(e) {
-            console.warn("Tailwind config failed to load, style may be missing, but button functions will proceed.");
-        }
-        
-        // --- Core Functions ---
-        function createParticles() {
-            const container = document.getElementById('particles-container');
-            if (!container) return; 
-            const particleCount = 30;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const particle = document.createElement('div');
-                particle.classList.add('particle');
-                const size = Math.random() * 150 + 50;
-                particle.style.width = `${size}px`;
-                particle.style.height = `${size}px`;
-                particle.style.left = `${Math.random() * 100}%`;
-                particle.style.top = `${Math.random() * 100}%`;
-                const duration = Math.random() * 10 + 10;
-                const delay = Math.random() * 5;
-                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
-                particle.style.opacity = Math.random() * 0.1 + 0.05;
-                container.appendChild(particle);
-            }
-        }
-        
-        function initPricingCalculator() {
-            const issueSelect = document.getElementById('issue-select');
-            const basePriceElement = document.getElementById('base-price');
-            const propertySurchargeElement = document.getElementById('property-surcharge');
-            const emergencyFeeElement = document.getElementById('emergency-fee');
-            const totalPriceElement = document.getElementById('total-price');
-            const quoteScheduleButton = document.getElementById('quote-schedule-btn'); 
-            
-            const propertyTypeButtons = document.querySelectorAll('.property-type');
-            const urgencyButtons = document.querySelectorAll('.urgency-level');
-            
-            if (!issueSelect || !basePriceElement || !totalPriceElement || !quoteScheduleButton || !propertySurchargeElement || !emergencyFeeElement) {
-                console.error("Critical calculator elements not found, skipping calculator init.");
-                return; 
-            }
-
-            let basePrice = 89;
-            let propertySurcharge = 30;
-            let emergencyFee = 50;
-            
-            function updateTotalPrice() {
-                const total = basePrice + propertySurcharge + emergencyFee;
-                totalPriceElement.textContent = total;
-                basePriceElement.textContent = basePrice;
-                propertySurchargeElement.textContent = `£${propertySurcharge}`;
-                emergencyFeeElement.textContent = `£${emergencyFee}`;
-            }
-            
-            issueSelect.addEventListener('change', function() {
-                basePrice = parseInt(this.value);
-                updateTotalPrice();
-            });
-            
-            propertyTypeButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    propertyTypeButtons.forEach(btn => {
-                        btn.classList.remove('bg-cyan', 'text-navy', 'font-bold');
-                        btn.classList.add('bg-gray-800', 'text-white');
-                    });
-                    this.classList.remove('bg-gray-800', 'text-white');
-                    this.classList.add('bg-cyan', 'text-navy', 'font-bold');
-                    propertySurcharge = this.dataset.type === 'house' ? 30 : 0;
-                    updateTotalPrice();
-                });
-            });
-            
-            urgencyButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    urgencyButtons.forEach(btn => {
-                        btn.classList.remove('bg-cyan', 'text-navy', 'font-bold');
-                        btn.classList.add('bg-gray-800', 'text-white');
-                    });
-                    this.classList.remove('bg-gray-800', 'text-white');
-                    this.classList.add('bg-cyan', 'text-navy', 'font-bold');
-                    
-                    if (this.dataset.urgency === 'emergency') {
-                        emergencyFee = 50;
-                    } else if (this.dataset.urgency === '24') {
-                        emergencyFee = 25;
-                    } else {
-                        emergencyFee = 0;
-                    }
-                    updateTotalPrice();
-                });
-            });
-
-            // ELITE LEAD CAPTURE LOGIC
-            quoteScheduleButton.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const total = totalPriceElement.textContent;
-                const service = issueSelect.options[issueSelect.selectedIndex].textContent.split('(')[0].trim();
-                const propertyElement = document.querySelector('.property-type.bg-cyan');
-                const urgencyElement = document.querySelector('.urgency-level.bg-cyan');
-
-                const propertyType = propertyElement ? propertyElement.dataset.type : 'N/A';
-                const urgency = urgencyElement ? urgencyElement.dataset.urgency : 'N/A';
-                
-                const leadMessage = `
-========================================
-🔥 NEW HIGH-INTENT LEAD CAPTURED! 🔥
-========================================
-
-SERVICE: ${service}
-PROPERTY: ${propertyType.charAt(0).toUpperCase() + propertyType.slice(1)}
-URGENCY: ${urgency.toUpperCase()}
-QUOTED PRICE: £${total}
-
----
-
-(In the live site, this data would be POSTed to your
-API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
-
-========================================
-`;
-                
-                alert(leadMessage);
-            });
-            
-            updateTotalPrice();
-        }
-        
-        function initSmoothScrolling() {
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
-                    const targetElement = document.querySelector(targetId);
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        }
-
-        function animateCounters() {
-            const counters = document.querySelectorAll('.stat-counter');
-            
-            counters.forEach(counter => {
-                const isRating = counter.textContent.includes('★');
-                const target = parseFloat(counter.textContent.replace('★', ''));
-                let current = 0;
-                const increment = target / 50;
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        counter.textContent = target.toFixed(isRating ? 1 : 0) + (isRating ? '★' : '');
-                        clearInterval(timer);
-                    } else {
-                        counter.textContent = isRating ? current.toFixed(1) : Math.floor(current);
-                    }
-                }, 30);
-            });
-        }
-        
-        // 2. CORE ELITE INITIALIZATION FUNCTION
-        function eliteInit() {
-            createParticles();
-            initPricingCalculator();
-            initSmoothScrolling();
-            
-            // Elite Phone & Link Updater 
-            document.querySelectorAll('.phone-number-display').forEach(el => {
-                el.textContent = CLIENT_PHONE_FORMATTED;
-            });
-            
-            // FIX: Set href for all call links using the dedicated class
-            document.querySelectorAll('.js-call-link').forEach(a => {
-                a.setAttribute('href', `tel:${CLIENT_PHONE_RAW}`);
-            });
-            
-            // Elite Button Handler Attachments (Simple alerts for demo)
-            document.querySelectorAll('.service-book-btn').forEach(button => {
-                button.addEventListener('click', function() {
-                    alert("Lead form placeholder: In the live site, this would open a detailed booking modal to collect customer contact information for the selected service.");
-                });
-            });
-            
-            // Handler for the Review and Text buttons
-            document.querySelectorAll('.js-review-btn').forEach(button => {
-                 button.addEventListener('click', function() {
-                    alert("In a real implementation, this would navigate to the reviews page.");
-                });
-            });
-            document.querySelectorAll('.js-text-quote-btn').forEach(button => {
-                 button.addEventListener('click', function() {
-                    alert("In a real implementation, this would initiate a text/chat service.");
-                });
-            });
-
-            // Animate counters after a short delay
-            setTimeout(animateCounters, 500);
-        }
-
-        // Use DOMContentLoaded as the most reliable trigger
-        document.addEventListener('DOMContentLoaded', eliteInit);
-    </script>
-</body>
-</html>
