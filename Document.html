@@ -12,22 +12,12 @@
     <script>
         // ====================================================================
         //  ELITE CLIENT CUSTOMIZATION VARIABLES: CHANGE THESE 3 LINES ONLY 
-        //  after securing payment. Do not change them now for the demo.
         // ====================================================================
         const CLIENT_PHONE_RAW = "02081234567"; // Raw number for tel: link (no spaces/dashes)
         const CLIENT_PHONE_FORMATTED = "020-8123-4567"; // Display number
         const CLIENT_LEAD_EMAIL = "help@rapidresponseplumbing.co.uk"; // The email where leads will be sent
         // ====================================================================
         
-        const servicePrices = {
-            "89": "Emergency Plumbing (Burst pipe, leak, no water)",
-            "99": "Leak Detection (Hidden leaks, damp patches)",
-            "149": "Drain Clearing (Blocked sink, toilet, shower)",
-            "2499": "Boiler Installation (New boiler replacement)",
-            "5999": "Bathroom Installation (Full bathroom renovation)",
-            "39": "Monthly Maintenance (Preventative care plan)"
-        };
-
         // 1. Initialize Tailwind Config (Wrapped for Safety)
         try {
             tailwind.config = {
@@ -67,7 +57,7 @@
                                 '0%': { 
                                     'box-shadow': '0 0 5px #00f5ff, 0 0 10px #00f5ff' 
                                 },
-                                '100%': { 
+                            '100%': { 
                                     'box-shadow': '0 0 15px #00f5ff, 0 0 30px #00f5ff' 
                                 }
                             },
@@ -89,6 +79,206 @@
         } catch(e) {
             console.warn("Tailwind config failed to load, style may be missing, but button functions will proceed.");
         }
+        
+        // Function definitions (keeping them outside DOMContentLoaded for maximum reliability)
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            if (!container) return; 
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 150 + 50;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                particle.style.opacity = Math.random() * 0.1 + 0.05;
+                container.appendChild(particle);
+            }
+        }
+        
+        function initPricingCalculator() {
+            const issueSelect = document.getElementById('issue-select');
+            const basePriceElement = document.getElementById('base-price');
+            const propertySurchargeElement = document.getElementById('property-surcharge');
+            const emergencyFeeElement = document.getElementById('emergency-fee');
+            const totalPriceElement = document.getElementById('total-price');
+            const quoteScheduleButton = document.getElementById('quote-schedule-btn'); 
+            
+            const propertyTypeButtons = document.querySelectorAll('.property-type');
+            const urgencyButtons = document.querySelectorAll('.urgency-level');
+            
+            // Elite check for all critical elements
+            if (!issueSelect || !basePriceElement || !totalPriceElement || !quoteScheduleButton || !propertySurchargeElement || !emergencyFeeElement) {
+                console.error("Critical calculator elements not found, skipping calculator init.");
+                return; 
+            }
+
+            let basePrice = 89;
+            let propertySurcharge = 30;
+            let emergencyFee = 50;
+            
+            function updateTotalPrice() {
+                const total = basePrice + propertySurcharge + emergencyFee;
+                totalPriceElement.textContent = total;
+                basePriceElement.textContent = basePrice;
+                propertySurchargeElement.textContent = `£${propertySurcharge}`;
+                emergencyFeeElement.textContent = `£${emergencyFee}`;
+            }
+            
+            issueSelect.addEventListener('change', function() {
+                basePrice = parseInt(this.value);
+                updateTotalPrice();
+            });
+            
+            propertyTypeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    propertyTypeButtons.forEach(btn => {
+                        btn.classList.remove('bg-cyan', 'text-navy', 'font-bold');
+                        btn.classList.add('bg-gray-800', 'text-white');
+                    });
+                    this.classList.remove('bg-gray-800', 'text-white');
+                    this.classList.add('bg-cyan', 'text-navy', 'font-bold');
+                    propertySurcharge = this.dataset.type === 'house' ? 30 : 0;
+                    updateTotalPrice();
+                });
+            });
+            
+            urgencyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    urgencyButtons.forEach(btn => {
+                        btn.classList.remove('bg-cyan', 'text-navy', 'font-bold');
+                        btn.classList.add('bg-gray-800', 'text-white');
+                    });
+                    this.classList.remove('bg-gray-800', 'text-white');
+                    this.classList.add('bg-cyan', 'text-navy', 'font-bold');
+                    
+                    if (this.dataset.urgency === 'emergency') {
+                        emergencyFee = 50;
+                    } else if (this.dataset.urgency === '24') {
+                        emergencyFee = 25;
+                    } else {
+                        emergencyFee = 0;
+                    }
+                    updateTotalPrice();
+                });
+            });
+
+            // ELITE LEAD CAPTURE LOGIC (for Client Preview)
+            quoteScheduleButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const total = totalPriceElement.textContent;
+                const service = issueSelect.options[issueSelect.selectedIndex].textContent.split('(')[0].trim();
+                const propertyElement = document.querySelector('.property-type.bg-cyan');
+                const urgencyElement = document.querySelector('.urgency-level.bg-cyan');
+
+                const propertyType = propertyElement ? propertyElement.dataset.type : 'N/A';
+                const urgency = urgencyElement ? urgencyElement.dataset.urgency : 'N/A';
+                
+                const leadMessage = `
+========================================
+🔥 NEW HIGH-INTENT LEAD CAPTURED! 🔥
+========================================
+
+SERVICE: ${service}
+PROPERTY: ${propertyType.charAt(0).toUpperCase() + propertyType.slice(1)}
+URGENCY: ${urgency.toUpperCase()}
+QUOTED PRICE: £${total}
+
+---
+
+(In the live site, this data would be POSTed to your
+API endpoint and emailed to ${CLIENT_LEAD_EMAIL})
+
+========================================
+`;
+                
+                alert(leadMessage);
+            });
+            
+            updateTotalPrice();
+        }
+        
+        function initSmoothScrolling() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-counter');
+            
+            counters.forEach(counter => {
+                const isRating = counter.textContent.includes('★');
+                const target = parseFloat(counter.textContent.replace('★', ''));
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target.toFixed(isRating ? 1 : 0) + (isRating ? '★' : '');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = isRating ? current.toFixed(1) : Math.floor(current);
+                    }
+                }, 30);
+            });
+        }
+        
+        // 2. CORE ELITE INITIALIZATION FUNCTION
+        function eliteInit() {
+            createParticles();
+            initPricingCalculator();
+            initSmoothScrolling();
+            
+            // Elite Phone & Link Updater 
+            document.querySelectorAll('.phone-number-display').forEach(el => {
+                el.textContent = CLIENT_PHONE_FORMATTED;
+            });
+            
+            // FIX: Target all a[href^="tel:"] and set their href to the raw number
+            document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+                a.setAttribute('href', `tel:${CLIENT_PHONE_RAW}`);
+            });
+            
+            // Elite Button Handler Attachments (Simple alerts for demo)
+            document.querySelectorAll('.service-book-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert("Lead form placeholder: In the live site, this would open a detailed booking modal to collect customer contact information for the selected service.");
+                });
+            });
+            
+            document.querySelectorAll('button').forEach(button => {
+                if (button.textContent.includes('READ ALL REVIEWS') || button.textContent.includes('TEXT FOR QUOTE')) {
+                     button.addEventListener('click', function() {
+                        alert("In a real implementation, this would navigate to the reviews page or initiate a text/chat service.");
+                    });
+                }
+            });
+
+            // Animate counters after a short delay
+            setTimeout(animateCounters, 500);
+        }
+
+        // Use DOMContentLoaded as the most reliable trigger
+        document.addEventListener('DOMContentLoaded', eliteInit);
     </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
@@ -252,7 +442,7 @@
                             <div class="text-gray-300">Jobs This Month</div>
                         </div>
                         <div class="text-center">
-                            <div class="stat-counter text-3xl md:text-4xl font-bold text-cyan">4.9<span class="text-yellow-400">?</span></div>
+                            <div class="stat-counter text-3xl md:text-4xl font-bold text-cyan">4.9<span class="text-yellow-400">★</span></div>
                             <div class="text-gray-300">Customer Rating</div>
                         </div>
                         <div class="text-center">
@@ -278,7 +468,7 @@
                     <h3 class="text-2xl font-bold mb-4">Emergency Response</h3>
                     <p class="text-gray-300 mb-6">24/7 emergency plumbing service for burst pipes, leaks, and urgent repairs.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">�89</div>
+                        <div class="text-3xl font-bold text-cyan">£89</div>
                         <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
@@ -292,7 +482,7 @@
                     <h3 class="text-2xl font-bold mb-4">Boiler Install</h3>
                     <p class="text-gray-300 mb-6">Professional boiler installation with 5-year warranty and Gas Safe certification.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">�2,499</div>
+                        <div class="text-3xl font-bold text-cyan">£2,499</div>
                         <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
@@ -306,7 +496,7 @@
                     <h3 class="text-2xl font-bold mb-4">Drain Clearing</h3>
                     <p class="text-gray-300 mb-6">Fast and effective drain clearing using high-pressure water jetting technology.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">�149</div>
+                        <div class="text-3xl font-bold text-cyan">£149</div>
                         <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
@@ -320,7 +510,7 @@
                     <h3 class="text-2xl font-bold mb-4">Leak Detection</h3>
                     <p class="text-gray-300 mb-6">Advanced leak detection using thermal imaging and acoustic technology.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">�99</div>
+                        <div class="text-3xl font-bold text-cyan">£99</div>
                         <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
@@ -334,7 +524,7 @@
                     <h3 class="text-2xl font-bold mb-4">Bathrooms</h3>
                     <p class="text-gray-300 mb-6">Complete bathroom installation and renovation with premium fixtures.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">�5,999</div>
+                        <div class="text-3xl font-bold text-cyan">£5,999</div>
                         <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
@@ -348,7 +538,7 @@
                     <h3 class="text-2xl font-bold mb-4">Maintenance</h3>
                     <p class="text-gray-300 mb-6">Monthly maintenance plans to prevent emergencies and extend system life.</p>
                     <div class="flex justify-between items-center">
-                        <div class="text-3xl font-bold text-cyan">�39/mo</div>
+                        <div class="text-3xl font-bold text-cyan">£39/mo</div>
                         <button class="service-book-btn bg-cyan text-navy font-bold py-2 px-6 rounded-full glow-btn hover:bg-dark-cyan transition-colors duration-300">
                             BOOK NOW
                         </button>
@@ -448,7 +638,7 @@
             
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
                 <div class="glass-card rounded-xl p-6 text-center hover:bg-glass-dark transition-colors duration-300">
-                    <div class="text-cyan text-3xl mb-3">�10M</div>
+                    <div class="text-cyan text-3xl mb-3">£10M</div>
                     <div class="font-bold">Insured</div>
                     <div class="text-gray-300 text-sm mt-2">Full public liability insurance</div>
                 </div>
@@ -492,7 +682,7 @@
                 <div>
                     <h2 class="text-3xl font-bold mb-2">Customer Reviews</h2>
                     <div class="flex items-center">
-                        <div class="text-4xl font-bold text-cyan">4.9<span class="text-yellow-400">?</span></div>
+                        <div class="text-4xl font-bold text-cyan">4.9<span class="text-yellow-400">★</span></div>
                         <div class="ml-4">
                             <div class="text-lg font-bold">from 847 Google Reviews</div>
                             <div class="text-gray-300">Rated Excellent on Trustpilot</div>
@@ -515,11 +705,11 @@
                         </div>
                         <div>
                             <div class="font-bold">James Smith</div>
-                            <div class="text-yellow-400">?????</div>
+                            <div class="text-yellow-400">★★★★★</div>
                         </div>
                     </div>
                     <p class="text-gray-300 mb-4">"Had a burst pipe at 2 AM. Called Rapid Response and they had a team at my door in 16 minutes. Fixed the issue quickly and professionally. Lifesavers!"</p>
-                    <div class="text-sm text-gray-400">Kensington � 2 days ago</div>
+                    <div class="text-sm text-gray-400">Kensington • 2 days ago</div>
                 </div>
                 
                 <div class="review-card rounded-2xl p-6">
@@ -529,11 +719,11 @@
                         </div>
                         <div>
                             <div class="font-bold">Maria Rodriguez</div>
-                            <div class="text-yellow-400">?????</div>
+                            <div class="text-yellow-400">★★★★★</div>
                         </div>
                     </div>
                     <p class="text-gray-300 mb-4">"Boiler installation was seamless. The team was clean, professional, and finished ahead of schedule. 5-year warranty gives us peace of mind."</p>
-                    <div class="text-sm text-gray-400">Chelsea � 1 week ago</div>
+                    <div class="text-sm text-gray-400">Chelsea • 1 week ago</div>
                 </div>
                 
                 <div class="review-card rounded-2xl p-6">
@@ -543,11 +733,11 @@
                         </div>
                         <div>
                             <div class="font-bold">Thomas Wilson</div>
-                            <div class="text-yellow-400">?????</div>
+                            <div class="text-yellow-400">★★★★★</div>
                         </div>
                     </div>
                     <p class="text-gray-300 mb-4">"Drain clearing service was exceptional. They identified the root cause and fixed it permanently, not just a temporary solution. Highly recommend!"</p>
-                    <div class="text-sm text-gray-400">Camden � 3 days ago</div>
+                    <div class="text-sm text-gray-400">Camden • 3 days ago</div>
                 </div>
             </div>
         </div>
@@ -597,28 +787,28 @@
                         <div class="mb-6">
                             <div class="flex justify-between mb-2">
                                 <div class="text-gray-300">Base Service Fee</div>
-                                <div class="font-bold">�<span id="base-price">89</span></div>
+                                <div class="font-bold">£<span id="base-price">89</span></div>
                             </div>
                             <div class="flex justify-between mb-2">
                                 <div class="text-gray-300">Property Surcharge</div>
-                                <div class="font-bold" id="property-surcharge">�30</div>
+                                <div class="font-bold" id="property-surcharge">£30</div>
                             </div>
                             <div class="flex justify-between mb-2">
                                 <div class="text-gray-300">Emergency Fee</div>
-                                <div class="font-bold" id="emergency-fee">�50</div>
+                                <div class="font-bold" id="emergency-fee">£50</div>
                             </div>
                             <div class="border-t border-gray-700 my-4 pt-4">
                                 <div class="flex justify-between text-xl font-bold">
                                     <div>TOTAL</div>
-                                    <div class="text-cyan">�<span id="total-price">169</span></div>
+                                    <div class="text-cyan">£<span id="total-price">169</span></div>
                                 </div>
                             </div>
                         </div>
                         
                         <div class="text-gray-300 text-sm mb-6">
-                            <p class="mb-2">? Fixed price - no hidden charges</p>
-                            <p class="mb-2">? Includes parts & labor</p>
-                            <p>? 12-month warranty on all work</p>
+                            <p class="mb-2">✓ Fixed price - no hidden charges</p>
+                            <p class="mb-2">✓ Includes parts & labor</p>
+                            <p>✓ 12-month warranty on all work</p>
                         </div>
                         
                         <button id="quote-schedule-btn" class="w-full bg-cyan text-navy font-bold py-4 rounded-xl text-lg glow-btn hover:bg-dark-cyan transition-colors duration-300">
@@ -706,3 +896,95 @@
                     <p class="text-gray-400 mb-6">London's fastest emergency plumbing service with 24/7 availability and guaranteed satisfaction.</p>
                     <div class="flex space-x-4">
                         <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan transition-colors duration-300">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan transition-colors duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan transition-colors duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-cyan transition-colors duration-300">
+                            <i class="fab fa-google"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Emergency Plumbing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Boiler Installation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Drain Clearing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Leak Detection</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Bathroom Installation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cyan transition-colors duration-300">Maintenance Plans</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt text-cyan mr-3 mt-1"></i>
+                            <div>
+                                <div class="font-bold">Emergency Line</div>
+                                <div class="text-gray-400 phone-number-display">020-8123-4567</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-cyan mr-3 mt-1"></i>
+                            <div>
+                                <div class="font-bold">Email</div>
+                                <div class="text-gray-400">help@rapidresponseplumbing.co.uk</div>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-cyan mr-3 mt-1"></i>
+                            <div>
+                                <div class="font-bold">Head Office</div>
+                                <div class="text-gray-400">123 Plumbing Way, London W1A 1AA</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Certifications</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-900 rounded-lg p-4 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-shield-alt text-cyan text-2xl mb-2"></i>
+                                <div class="text-xs font-bold">GAS SAFE</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-900 rounded-lg p-4 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-award text-cyan text-2xl mb-2"></i>
+                                <div class="text-xs font-bold">CIPHE</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-900 rounded-lg p-4 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-file-contract text-cyan text-2xl mb-2"></i>
+                                <div class="text-xs font-bold">£10M INSURED</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-900 rounded-lg p-4 flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="fas fa-thumbs-up text-cyan text-2xl mb-2"></i>
+                                <div class="text-xs font-bold">TRUSTED</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400">© 2023 Rapid Response Plumbing London. All rights reserved. | <a href="#" class="hover:text-cyan transition-colors duration-300">Privacy Policy</a> | <a href="#" class="hover:text-cyan transition-colors duration-300">Terms of Service</a></p>
+                <p class="text-gray-500 text-sm mt-2">Company Reg: 12345678 | VAT: GB123456789</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
